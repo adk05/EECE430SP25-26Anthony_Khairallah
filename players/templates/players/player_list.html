@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Volley Player List</title>
+</head>
+<body>
+    <h1>Volley Player List</h1>
+
+    <a href="{% url 'player_create' %}">Add New Player</a>
+    <br><br>
+
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Date Joined</th>
+            <th>Position</th>
+            <th>Salary</th>
+            <th>Contact Person</th>
+            <th>Actions</th>
+        </tr>
+        {% for player in players %}
+        <tr>
+            <td>{{ player.id }}</td>
+            <td>{{ player.name }}</td>
+            <td>{{ player.date_joined }}</td>
+            <td>{{ player.position }}</td>
+            <td>{{ player.salary }}</td>
+            <td>{{ player.contact_person }}</td>
+            <td>
+                <a href="{% url 'player_update' player.id %}">Edit</a>
+                <a href="{% url 'player_delete' player.id %}">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="7">No players found.</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
